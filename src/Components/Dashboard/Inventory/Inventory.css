@@ -1,0 +1,76 @@
+.checkbox-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch; /* Makes all columns same height */
+    width: 100%;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 10px;
+    /* box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); */
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+    gap: 10px; /* Space between items */
+  }
+  
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1; /* Auto adjusts width */
+    min-width: 120px; /* Prevents shrinking too much */
+  }
+  
+  .divider {
+    width: 2px;
+    background: #575151;
+    height: 100%; /* Makes divider same height as tallest column */
+  }
+  
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Consistent spacing */
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    white-space: nowrap; /* Prevents text from wrapping */
+  }
+  
+  .checkbox-label input {
+    flex-shrink: 0; /* Prevents checkbox from moving */
+    width: 16px;
+    height: 16px;
+    border: 2px solid #007bff;
+    border-color: #007bff;
+  }
+  
+  .custom-checkbox {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #007bff;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease-in-out;
+  }
+  
+  .checkbox-label input:checked + .custom-checkbox {
+    background: #007bff;
+    border-color: #007bff;
+  }
+  
+  .checkbox-label input:checked + .custom-checkbox::after {
+    content: "✔";
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+  }
+   /* .nav-link 
+  {
+    background: rgb(36, 174, 238) !important;
+    color: white;
+  }
+  .nav-link :active{
+    color: black;
+    background: white;
+  } */

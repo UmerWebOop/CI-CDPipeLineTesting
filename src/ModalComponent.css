@@ -1,0 +1,120 @@
+/* Base modal styles */
+.modal-dialog {
+  max-width: none !important;
+}
+
+.modal-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+/* Dynamic modal header styles */
+[class*="modal-header-"] {
+  cursor: move;
+  user-select: none;
+}
+
+/* Resize handle styles */
+.rnd-resize-handle {
+  position: absolute;
+  background: transparent;
+  z-index: 1000;
+}
+
+.rnd-resize-handle.top,
+.rnd-resize-handle.bottom {
+  height: 8px;
+  width: 100%;
+  cursor: ns-resize;
+}
+
+.rnd-resize-handle.left,
+.rnd-resize-handle.right {
+  width: 8px;
+  height: 100%;
+  cursor: ew-resize;
+}
+
+.rnd-resize-handle.top-left,
+.rnd-resize-handle.bottom-right,
+.rnd-resize-handle.top-right,
+.rnd-resize-handle.bottom-left {
+  width: 8px;
+  height: 8px;
+  cursor: nwse-resize;
+}
+
+/* Multiple modal support */
+.modal {
+  z-index: 1050;
+}
+
+/* Ensure each modal has proper stacking */
+.modal[data-modal-id] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Modal backdrop for each instance */
+.modal-backdrop[data-modal-id] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+/* Ensure proper z-index stacking for multiple modals */
+.modal[data-modal-id] .rnd {
+  z-index: 1051;
+}
+
+/* Hover effects for modal elements */
+.modal-header[class*="modal-header-"]:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Focus styles for accessibility */
+.modal[data-modal-id] .btn:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* Animation for modal appearance */
+.modal[data-modal-id] {
+  animation: modalFadeIn 0.3s ease-in-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .modal-dialog {
+    margin: 10px;
+  }
+  
+  .rnd {
+    min-width: 280px !important;
+    min-height: 200px !important;
+  }
+}
